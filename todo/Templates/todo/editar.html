@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>change</title>
+</head>
+
+<body>
+    {% extends 'todo/layout.html' %}
+    {% block contend %}
+    <div class="container text-center">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+            {{new}}  
+            <button class="btn btn-outline-light btn-sm text-center">UPDATE</button>
+            </div>
+    </div>
+    </form>
+    </div>
+    {% endblock %}
+</body>
+
+</html>

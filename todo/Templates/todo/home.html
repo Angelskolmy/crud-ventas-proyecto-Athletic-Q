@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+    <style>
+        .table-bordered th,
+        .table-bordered td {
+            border-width: 3px !important;
+            border-color: #fff !important;
+            background-color: rgb(38, 38, 38);
+        }
+
+        .table-bordered {
+            border-color: #fff !important;
+        }
+
+        body {
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+    {% extends 'todo/layout.html' %}
+    {% block contend %}
+
+     <div class="container mt-4">
+        <!-- Botón alineado encima de la tabla -->
+        <a href="{% url 'agregar' %}" class="btn btn-outline-light btn-sm mb-3">NEW</a>
+
+        <table class="table table-bordered text-white" style="font-family: 'Oswald', sans-serif;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Descripción</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th>Total</th>
+                    <th>UPDATE</th>
+                    <th>DELETE</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vents in Contend %}
+                <tr>
+                    <td>{{ vents.id_venta }}</td>
+                    <td>{{ vents.metodo_pago }}</td>
+                    <td>{{ vents.id_usuario }}</td>
+                    <td>{{ vents.prec_total }}</td>
+                    <td>{{ vents.prec_total }}</td>
+                    <td>
+                        <a href="{% url 'editar' vents.id %}" class="btn btn-outline-light btn-sm">UPDATE</a>
+                    </td>
+                    <td>
+                        <a href="{% url 'eliminar' vents.id %}" class="btn btn-outline-danger btn-sm">DELETE</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endblock %}
+</body>
+
+</html>
